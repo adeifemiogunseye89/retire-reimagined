@@ -30,6 +30,9 @@ through `public.has_role(auth.uid(), 'admin')`.
 
 `public.rate_limits` intentionally has **no policies** and no client grants:
 RLS denies all client roles, and only the service-role guard can touch it.
+Authenticated `has_role` checks can inspect only the caller's own roles;
+service-role code can perform trusted cross-user checks. Admin-only operations
+still verify the administrator role inside their protected database functions.
 
 ## Rate limiting
 
@@ -48,14 +51,16 @@ Admins can review current usage in Observability.
 Authentication endpoints (sign-in, sign-up, password reset) are protected by the
 platform's built-in per-IP auth rate limits plus the auth email/hour cap.
 
-## Storage and uploaded pension documents
+## Private storage
 
-The `pension-documents` bucket is private with a 10 MB per-file limit. Existing
-`storage.objects` policies permit authenticated upload, read, and delete only
-when the first folder segment equals the signed-in user's ID. The `user_documents`
-metadata table has owner-only read, insert, and delete policies. The document
-parser repeats the owner-folder check before downloading. Storage objects must
-be backed up separately from database rows; see `OPERATIONS.md`.
+Both `decks` and `pension-documents` are private, so anonymous downloads are
+blocked. The `decks` bucket scopes uploads, reads, updates, and deletes to the
+signed-in owner whose ID is the first folder segment. `pension-documents`
+scopes uploads, reads, and deletes the same way; it is limited to 10 MB per
+file. Its `user_documents` metadata table has owner-only read, insert, and
+delete policies, and the document parser repeats the owner-folder check before
+downloading. Storage objects must be backed up separately from database rows;
+see `OPERATIONS.md`.
 
 ## Reports and administrator audit
 
@@ -68,6 +73,10 @@ activity reads require a database-side administrator check.
 The retention-email dispatcher requires the managed cron bearer credential.
 Its monthly job runs at 07:00 UTC on the 3rd and is managed through Lovable's
 authenticated HTTP scheduler; direct unauthenticated requests return 401.
+Retention-email diagnostics omit recipient addresses. AI Coach accepts user
+turns from the browser but does not trust caller-supplied assistant turns as
+model history. Inflation-analysis uses allowlisted region and currency values
+instead of request-provided text in its system instructions.
 
 ## Authentication
 

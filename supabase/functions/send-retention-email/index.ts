@@ -40,7 +40,7 @@ const wrap = (bodyHtml: string, userId: string) => `
 
 async function sendEmail(p: Payload): Promise<boolean> {
   if (!RESEND_API_KEY) {
-    console.warn("RESEND_API_KEY missing — skipping send", p.email_type, p.to);
+    console.warn("RESEND_API_KEY missing — skipping retention email", p.email_type);
     return false;
   }
   try {

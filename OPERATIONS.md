@@ -24,10 +24,13 @@ Internal reference only. No user-facing behaviour is described here.
 - **What must never be lost.** `profiles` (assessment inputs + verified pension
   figures), `ai_reports`, `retirement_goals` + `goal_milestones`, `metric_logs`,
   `business_ideas`, `savings_plans`, `user_documents` rows *and* the matching
-  objects in the `pension-documents` storage bucket. Storage objects are **not**
-  covered by SQL dumps — export the bucket separately if migrating projects.
+  objects in the `pension-documents` and `decks` storage buckets. Storage objects
+  are **not** covered by SQL dumps — export both buckets separately if migrating
+  projects.
 - The `pension-documents` bucket is private and limited to 10 MB per file;
   preserve its owner-folder policies and include its objects in recovery drills.
+- The `decks` bucket is private; preserve its owner-folder policies and export
+  its objects separately during migrations.
 - **Recovery drill.** Once per quarter: restore the latest snapshot into a scratch
   project, sign in as a test user, and confirm the dashboard renders a report and
   a goal. A backup that has never been restored is not a backup.

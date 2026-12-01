@@ -88,6 +88,14 @@ serve(async (req) => {
       });
     }
     const { messages } = parsed.data;
+    // The browser may replay user turns, but assistant turns are not trusted as
+    // model-generated history because callers can forge them.
+    const userMessages = messages.filter((message) => message.role === "user");
+    if (userMessages.length === 0) {
+      return new Response(JSON.stringify({ error: "At least one user message is required" }), {
+        status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
 
     // Fetch rich personalized context
     const [profileRes, reportRes, metricsRes, savingsRes, ideasRes, logsRes] = await Promise.all([
@@ -239,7 +247,7 @@ COACHING RULES
         model: "google/gemini-3-flash-preview",
         messages: [
           { role: "system", content: systemPrompt },
-          ...messages,
+          ...userMessages,
         ],
         stream: true,
       }),

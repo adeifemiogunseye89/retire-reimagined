@@ -29,6 +29,20 @@
       "when": 1794733225343,
       "tag": "0003_guard_admin_readers_and_event_visibility",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796156832859,
+      "tag": "0004_scope_role_checks_to_self",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796156880542,
+      "tag": "0005_restrict_deck_file_reads",
+      "breakpoints": true
     }
   ]
 }

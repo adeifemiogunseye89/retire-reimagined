@@ -14,6 +14,28 @@ const corsHeaders = {
     "authorization, x-client-info, apikey, content-type",
 };
 
+const SUPPORTED_REGIONS = {
+  NG: { name: "Nigeria", currency: "NGN", locale: "en-NG" },
+  US: { name: "United States", currency: "USD", locale: "en-US" },
+  GB: { name: "United Kingdom", currency: "GBP", locale: "en-GB" },
+  CA: { name: "Canada", currency: "CAD", locale: "en-CA" },
+  DE: { name: "Germany", currency: "EUR", locale: "de-DE" },
+  FR: { name: "France", currency: "EUR", locale: "fr-FR" },
+  ES: { name: "Spain", currency: "EUR", locale: "es-ES" },
+  KE: { name: "Kenya", currency: "KES", locale: "en-KE" },
+  GH: { name: "Ghana", currency: "GHS", locale: "en-GH" },
+  ZA: { name: "South Africa", currency: "ZAR", locale: "en-ZA" },
+} as const;
+type SupportedRegion = keyof typeof SUPPORTED_REGIONS;
+const LANGUAGE_NAMES: Record<string, string> = {
+  en: "English", fr: "French", de: "German", es: "Spanish", sw: "Swahili",
+  ha: "Hausa", yo: "Yoruba", ig: "Igbo", zu: "Zulu", af: "Afrikaans",
+  ar: "Arabic", he: "Hebrew", pt: "Portuguese",
+};
+const SUPPORTED_CURRENCIES = new Set(["NGN", "USD", "GBP", "CAD", "EUR", "KES", "GHS", "ZAR"]);
+const isSupportedRegion = (value: string): value is SupportedRegion =>
+  Object.prototype.hasOwnProperty.call(SUPPORTED_REGIONS, value);
+
 serve(async (req) => {
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
@@ -50,7 +72,35 @@ serve(async (req) => {
     }
 
 
-    const body = await req.json();
+    const parsedBody: unknown = await req.json();
+    const body = parsedBody && typeof parsedBody === "object" && !Array.isArray(parsedBody)
+      ? parsedBody as Record<string, any>
+      : {};
+    const { data: profile } = await supabase
+      .from("profiles")
+      .select("country, currency, language")
+      .eq("user_id", user.id)
+      .maybeSingle();
+    const requestedCountry = typeof body?.country === "string" ? body.country.toUpperCase() : "";
+    const profileCountry = typeof profile?.country === "string" ? profile.country.toUpperCase() : "";
+    const regionCode: SupportedRegion =
+      isSupportedRegion(profileCountry)
+        ? profileCountry
+        : isSupportedRegion(requestedCountry)
+        ? requestedCountry
+        : "NG";
+    const region = SUPPORTED_REGIONS[regionCode];
+    const safeLanguage = typeof profile?.language === "string"
+      ? profile.language.toLowerCase().split("-")[0]
+      : "";
+    const languageName = Object.prototype.hasOwnProperty.call(LANGUAGE_NAMES, safeLanguage)
+      ? LANGUAGE_NAMES[safeLanguage]
+      : undefined;
+    const locale = languageName ? `${safeLanguage}-${regionCode}` : region.locale;
+    const country = regionCode;
+    const country_name = region.name;
+    const profileCurrency = typeof profile?.currency === "string" ? profile.currency.toUpperCase() : "";
+    const currency = SUPPORTED_CURRENCIES.has(profileCurrency) ? profileCurrency : region.currency;
     const {
       monthly_savings_target = 0,
       current_savings = 0,
@@ -61,10 +111,6 @@ serve(async (req) => {
       pension_projection = 0,
       current_salary = 0,
       business_ideas = [],
-      country = "NG",
-      country_name = "Nigeria",
-      currency = "NGN",
-      locale = "en-NG",
       scenario = "moderate",
     } = body;
 
@@ -86,7 +132,7 @@ serve(async (req) => {
       }
     };
 
-    const systemPrompt = `You are a global financial inflation analyst helping professionals in ${country_name} (${country}) protect their retirement savings. Provide accurate, current estimates of ${country_name}'s annual inflation rate based on recent central bank / national statistics data. All money is in ${currency}. Never mention Nigeria, naira, or NBS unless the user's country is Nigeria. Be encouraging, specific, and practical.`;
+    const systemPrompt = `You are a global financial inflation analyst helping professionals in ${country_name} (${country}) protect their retirement savings. Provide accurate, current estimates of ${country_name}'s annual inflation rate based on recent central bank / national statistics data. All money is in ${currency}. Never mention Nigeria, naira, or NBS unless the user's country is Nigeria. Respond in ${languageName || "the user's preferred language"}. Be encouraging, specific, and practical.`;
 
     const userPrompt = `Analyze this ${country_name} professional's savings plan against current local inflation:
 
