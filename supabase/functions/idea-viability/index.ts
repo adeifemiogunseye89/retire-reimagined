@@ -27,10 +27,21 @@ serve(async (req) => {
       });
     }
 
-    const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
-    const SUPABASE_KEY = Deno.env.get("SUPABASE_PUBLISHABLE_KEY") || Deno.env.get("SUPABASE_ANON_KEY")!;
+    const SUPABASE_URL = Deno.env.get("SUPABASE_URL");
+    const SUPABASE_KEY = Deno.env.get("SUPABASE_PUBLISHABLE_KEY") || Deno.env.get("SUPABASE_ANON_KEY");
+    const SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+    if (!SUPABASE_URL || !SUPABASE_KEY || !SERVICE_ROLE_KEY) {
+      return new Response(JSON.stringify({ error: "Server configuration unavailable" }), {
+        status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
     const supabase = createClient(SUPABASE_URL, SUPABASE_KEY, {
       global: { headers: { Authorization: authHeader } },
+    });
+    // Keep ownership reads under the user's JWT; use the trusted client only
+    // after the idea has been verified as belonging to this user.
+    const trustedWriter = createClient(SUPABASE_URL, SERVICE_ROLE_KEY, {
+      auth: { persistSession: false },
     });
 
     const token = authHeader.replace(/^Bearer\s+/i, "");
@@ -130,7 +141,7 @@ User's monthly retirement income target: ${targetMonthly} ${currency}`;
 
     const score = Math.max(0, Math.min(100, Number(parsed?.score) || 0));
 
-    await supabase
+    const { error: saveError } = await trustedWriter
       .from("business_ideas")
       .update({
         viability_score: score,
@@ -139,6 +150,12 @@ User's monthly retirement income target: ${targetMonthly} ${currency}`;
       })
       .eq("id", ideaId)
       .eq("user_id", user.id);
+    if (saveError) {
+      console.error("Could not save idea viability assessment:", saveError.message);
+      return new Response(JSON.stringify({ error: "Unable to save viability assessment" }), {
+        status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
 
     return new Response(JSON.stringify({ ok: true, score, viability: parsed }), {
       headers: { ...corsHeaders, "Content-Type": "application/json" },

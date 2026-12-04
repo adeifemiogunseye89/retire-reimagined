@@ -43,6 +43,13 @@
       "when": 1796156880542,
       "tag": "0005_restrict_deck_file_reads",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796398400146,
+      "tag": "0006_protect_server_owned_report_and_idea_assessments",
+      "breakpoints": true
     }
   ]
 }

@@ -12,4 +12,5 @@
 
 ## Sensitive write and admin boundaries
 - Official `ai_reports` records are server-written only so client requests cannot forge readiness scores; sensitive admin readers must enforce the role check inside the database function, not only in the page. Authenticated `has_role` checks are self-scoped to prevent discovering other users' roles; trusted service-role functions may check other accounts.
+- Idea viability outputs are stored only by the authenticated server function through a trusted writer, with a database trigger blocking client-supplied values; this prevents forged scores while preserving editable idea details.
 - Scheduled private-data email dispatch must authenticate with the managed cron credential; keep the scheduler configuration and `authenticateCronRequest` aligned.
