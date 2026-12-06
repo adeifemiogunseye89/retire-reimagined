@@ -12,3 +12,13 @@
 - [x] Resolve the nine user-selected security findings without changing unrelated findings.
 - [x] Replace the legacy monthly email callback with authenticated managed scheduling.
 - [ ] Verify CSP and security headers on the published app; the app is not published and the current preview response lacks CSP.
+
+## Public website credibility
+- [ ] Update the Home tab greeting and preserve all 13 supported languages.
+- [ ] Replace the landing page with the supplied V6 Clean Gold experience and multilingual copy.
+- [ ] Add public policy pages from the approved legal drafts; keep clearly marked placeholders where drafts or verified details are unavailable.
+- [ ] Add consent preferences without enabling unapproved analytics or marketing trackers.
+- [ ] Capture authentic, privacy-safe screenshots of the existing dashboard, assessment, results, insights, and recommendations.
+- [ ] Add the product showcase and working footer links; do not create dead links or fictional product screens.
+- [ ] Build the contact/complaints page only around a verified, monitored submission channel.
+- [ ] Verify responsive rendering, accessibility, routes, media, consent behavior, and existing assessment/dashboard flows.
