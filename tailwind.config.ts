@@ -60,6 +60,11 @@ export default {
         "green-light": "hsl(var(--green-light))",
         "blue-light": "hsl(var(--blue-light))",
         "blue-strong": "hsl(var(--blue-strong))",
+        score: {
+          excellent: "hsl(var(--score-excellent))",
+          good: "hsl(var(--score-good))",
+          "needs-work": "hsl(var(--score-needs-work))",
+        },
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background))",
           foreground: "hsl(var(--sidebar-foreground))",

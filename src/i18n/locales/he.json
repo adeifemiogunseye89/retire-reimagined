@@ -96,6 +96,16 @@
       "thinking": "חושב...",
       "clear": "נקה",
       "askPlaceholder": "שאל על הפרישה שלך...",
+      "header": {
+        "greetings": { "morning": "בוקר טוב, {{name}}.", "afternoon": "צהריים טובים, {{name}}.", "evening": "ערב טוב, {{name}}." },
+        "status": {
+          "urgent": "ציון המוכנות שלך הוא <score>{{score}}/100</score>. פער הפרישה שלך דורש טיפול דחוף.",
+          "progress": "ציון המוכנות שלך הוא <score>{{score}}/100</score>. יש התקדמות — המשך לצמצם את הפער.",
+          "onTrack": "ציון המוכנות שלך הוא <score>{{score}}/100</score>. אתה בדרך הנכונה. שמור על עקביות."
+        },
+        "weeklyAction": "הפעולה החשובה ביותר שלך השבוע: {{action}}",
+        "completeAssessment": "השלם את ההערכה כדי לפתוח את תוכנית הפעולה האישית שלך."
+      },
       "errors": {
         "title": "שגיאת מאמן AI",
         "connection": "שגיאת חיבור",

@@ -96,6 +96,16 @@
       "thinking": "Pensando...",
       "clear": "Borrar",
       "askPlaceholder": "Pregunta sobre tu jubilación...",
+      "header": {
+        "greetings": { "morning": "Buenos días, {{name}}.", "afternoon": "Buenas tardes, {{name}}.", "evening": "Buenas noches, {{name}}." },
+        "status": {
+          "urgent": "Tu puntuación de preparación es <score>{{score}}/100</score>. Tu brecha para la jubilación requiere atención urgente.",
+          "progress": "Tu puntuación de preparación es <score>{{score}}/100</score>. Vas avanzando; sigue reduciendo la brecha.",
+          "onTrack": "Tu puntuación de preparación es <score>{{score}}/100</score>. Vas por buen camino. Mantén la constancia."
+        },
+        "weeklyAction": "Tu acción más importante esta semana: {{action}}",
+        "completeAssessment": "Completa tu evaluación para desbloquear tu plan de acción personalizado."
+      },
       "errors": {
         "title": "Error del entrenador de IA",
         "connection": "Error de conexión",

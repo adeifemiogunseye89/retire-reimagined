@@ -96,6 +96,16 @@
       "thinking": "Ninafikiria...",
       "clear": "Futa",
       "askPlaceholder": "Uliza kuhusu kustaafu kwako...",
+      "header": {
+        "greetings": { "morning": "Habari za asubuhi, {{name}}.", "afternoon": "Habari za mchana, {{name}}.", "evening": "Habari za jioni, {{name}}." },
+        "status": {
+          "urgent": "Alama yako ya utayari ni <score>{{score}}/100</score>. Pengo lako la kustaafu linahitaji kushughulikiwa haraka.",
+          "progress": "Alama yako ya utayari ni <score>{{score}}/100</score>. Unapiga hatua — endelea kupunguza pengo.",
+          "onTrack": "Alama yako ya utayari ni <score>{{score}}/100</score>. Uko kwenye njia nzuri. Endelea kwa uthabiti."
+        },
+        "weeklyAction": "Hatua yako muhimu zaidi wiki hii: {{action}}",
+        "completeAssessment": "Kamilisha tathmini yako ili ufungue mpango wako wa hatua binafsi."
+      },
       "errors": {
         "title": "Hitilafu ya Mkufunzi wa AI",
         "connection": "Hitilafu ya Muunganisho",

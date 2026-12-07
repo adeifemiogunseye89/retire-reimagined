@@ -96,6 +96,16 @@
       "thinking": "Na-eche...",
       "clear": "Hichapụ",
       "askPlaceholder": "Jụọ maka ịla ezumike nka gị...",
+      "header": {
+        "greetings": { "morning": "Ụtụtụ ọma, {{name}}.", "afternoon": "Ehihie ọma, {{name}}.", "evening": "Anyasị ọma, {{name}}." },
+        "status": {
+          "urgent": "Akara njikere ezumike nka gị bụ <score>{{score}}/100</score>. Oghere ezumike nka gị chọrọ nlebara anya ngwa ngwa.",
+          "progress": "Akara njikere ezumike nka gị bụ <score>{{score}}/100</score>. Ị na-aga n'ihu — nọgide na-emechi oghere ahụ.",
+          "onTrack": "Akara njikere ezumike nka gị bụ <score>{{score}}/100</score>. Ị nọ n'ụzọ ziri ezi. Nọgide na-anọgide otu a."
+        },
+        "weeklyAction": "Ihe kacha mkpa ị ga-eme n'izu a: {{action}}",
+        "completeAssessment": "Mechaa nyocha gị ka ị nweta atụmatụ omume ahaziri maka gị."
+      },
       "errors": {
         "title": "Njehie Onye Nduzi AI",
         "connection": "Njehie Njikọ",

@@ -96,6 +96,16 @@
       "thinking": "Tunani...",
       "clear": "Share",
       "askPlaceholder": "Tambaya game da ritayarka...",
+      "header": {
+        "greetings": { "morning": "Barka da safe, {{name}}.", "afternoon": "Barka da rana, {{name}}.", "evening": "Barka da yamma, {{name}}." },
+        "status": {
+          "urgent": "Makin shirye-shiryenka na ritaya shi ne <score>{{score}}/100</score>. Gibin ritayarka yana buƙatar kulawa cikin gaggawa.",
+          "progress": "Makin shirye-shiryenka na ritaya shi ne <score>{{score}}/100</score>. Kana samun ci gaba — ci gaba da rage gibin.",
+          "onTrack": "Makin shirye-shiryenka na ritaya shi ne <score>{{score}}/100</score>. Kana kan hanya madaidaiciya. Ka ci gaba da jajircewa."
+        },
+        "weeklyAction": "Muhimmin matakin da za ka ɗauka a wannan makon: {{action}}",
+        "completeAssessment": "Kammala tantancewarka don buɗe tsarin ayyukan da aka keɓance maka."
+      },
       "errors": {
         "title": "Kuskuren Kocin AI",
         "connection": "Kuskuren Haɗi",

@@ -96,6 +96,16 @@
       "thinking": "Denkt nach...",
       "clear": "Löschen",
       "askPlaceholder": "Fragen Sie zu Ihrer Rente...",
+      "header": {
+        "greetings": { "morning": "Guten Morgen, {{name}}.", "afternoon": "Guten Tag, {{name}}.", "evening": "Guten Abend, {{name}}." },
+        "status": {
+          "urgent": "Ihr Bereitschaftswert beträgt <score>{{score}}/100</score>. Ihre Rentenlücke erfordert dringend Aufmerksamkeit.",
+          "progress": "Ihr Bereitschaftswert beträgt <score>{{score}}/100</score>. Sie kommen voran — arbeiten Sie weiter daran, die Lücke zu schließen.",
+          "onTrack": "Ihr Bereitschaftswert beträgt <score>{{score}}/100</score>. Sie sind auf Kurs. Bleiben Sie konsequent."
+        },
+        "weeklyAction": "Ihre wichtigste Aufgabe in dieser Woche: {{action}}",
+        "completeAssessment": "Schließen Sie Ihre Einschätzung ab, um Ihren persönlichen Aktionsplan freizuschalten."
+      },
       "errors": {
         "title": "KI-Coach-Fehler",
         "connection": "Verbindungsfehler",

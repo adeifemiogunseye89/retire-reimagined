@@ -96,6 +96,16 @@
       "thinking": "Dink tans...",
       "clear": "Maak skoon",
       "askPlaceholder": "Vra oor jou aftrede...",
+      "header": {
+        "greetings": { "morning": "Goeiemôre, {{name}}.", "afternoon": "Goeiemiddag, {{name}}.", "evening": "Goeienaand, {{name}}." },
+        "status": {
+          "urgent": "Jou gereedheidstelling is <score>{{score}}/100</score>. Jou aftreegaping vereis dringend aandag.",
+          "progress": "Jou gereedheidstelling is <score>{{score}}/100</score>. Jy maak vordering — hou aan om die gaping kleiner te maak.",
+          "onTrack": "Jou gereedheidstelling is <score>{{score}}/100</score>. Jy is op koers. Bly konsekwent."
+        },
+        "weeklyAction": "Jou belangrikste aksie hierdie week: {{action}}",
+        "completeAssessment": "Voltooi jou assessering om jou persoonlike aksieplan te ontsluit."
+      },
       "errors": {
         "title": "KI Afrigter Fout",
         "connection": "Verbindingsfout",

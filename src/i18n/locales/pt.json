@@ -96,6 +96,16 @@
       "thinking": "A pensar...",
       "clear": "Limpar",
       "askPlaceholder": "Pergunte sobre a sua reforma...",
+      "header": {
+        "greetings": { "morning": "Bom dia, {{name}}.", "afternoon": "Boa tarde, {{name}}.", "evening": "Boa noite, {{name}}." },
+        "status": {
+          "urgent": "A sua pontuação de preparação é <score>{{score}}/100</score>. A sua lacuna para a reforma exige atenção urgente.",
+          "progress": "A sua pontuação de preparação é <score>{{score}}/100</score>. Está a progredir — continue a reduzir a lacuna.",
+          "onTrack": "A sua pontuação de preparação é <score>{{score}}/100</score>. Está no bom caminho. Mantenha a consistência."
+        },
+        "weeklyAction": "A sua ação mais importante esta semana: {{action}}",
+        "completeAssessment": "Conclua a sua avaliação para desbloquear o seu plano de ação personalizado."
+      },
       "errors": {
         "title": "Erro do Orientador de IA",
         "connection": "Erro de Conexão",

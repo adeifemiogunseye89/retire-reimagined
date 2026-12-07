@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import { Send, TrendingUp, AlertTriangle, MessageCircle, Loader2, Trash2, Shield, Megaphone } from "lucide-react";
-import { useTranslation } from "react-i18next";
+import { Trans, useTranslation } from "react-i18next";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -43,6 +43,16 @@ const HomeTab = ({ profile, report, metrics, events, onProfileUpdated, ideaCount
   const { toast } = useToast();
 
   const firstName = profile?.fullName?.split(" ")[1] || profile?.fullName?.split(" ")[0] || t("dashboard.fallbackName");
+  const localHour = new Date().getHours();
+  const greetingPeriod = localHour < 12 ? "morning" : localHour < 18 ? "afternoon" : "evening";
+  const readinessScore = report?.readinessScore ?? 0;
+  const readinessStatus = readinessScore < 40 ? "urgent" : readinessScore < 70 ? "progress" : "onTrack";
+  const readinessColor = readinessScore >= 70
+    ? "text-score-excellent"
+    : readinessScore >= 40
+      ? "text-score-good"
+      : "text-score-needs-work";
+  const firstAction = report?.nextSteps?.[0];
   const isInformal = profile?.incomeStructure === "informal";
   const scenario = profile?.inflationScenario || "moderate";
 
@@ -251,9 +261,25 @@ const HomeTab = ({ profile, report, metrics, events, onProfileUpdated, ideaCount
 
   return (
     <div className="space-y-6 animate-fade-up">
-      {/* Header with Inflation Scenario Badge */}
-      <div className="flex items-center justify-between flex-wrap gap-2">
-        <h3 className="text-sm font-heading font-semibold text-muted-foreground">{t("dashboard.home.overview")}</h3>
+      {/* Personal greeting, readiness status, and first existing report action. */}
+      <div className="flex items-start justify-between flex-wrap gap-3">
+        <div className="min-w-0 flex-1 space-y-1">
+          <p className="text-sm font-medium text-muted-foreground">
+            {t(`dashboard.home.header.greetings.${greetingPeriod}`, { name: firstName })}
+          </p>
+          <p className="text-lg md:text-xl font-heading font-bold leading-snug">
+            <Trans
+              i18nKey={`dashboard.home.header.status.${readinessStatus}`}
+              values={{ score: readinessScore }}
+              components={{ score: <span className={readinessColor} dir="ltr" /> }}
+            />
+          </p>
+          <p className="text-sm text-muted-foreground">
+            {firstAction
+              ? t("dashboard.home.header.weeklyAction", { action: firstAction })
+              : t("dashboard.home.header.completeAssessment")}
+          </p>
+        </div>
         <Dialog open={showScenarioDialog} onOpenChange={setShowScenarioDialog}>
           <DialogTrigger asChild>
             <Button variant="outline" size="sm" className="gap-1.5 border-primary/20 bg-primary/5 hover:bg-primary/10">

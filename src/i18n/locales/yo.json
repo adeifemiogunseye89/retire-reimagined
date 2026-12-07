@@ -96,6 +96,16 @@
       "thinking": "Ronu...",
       "clear": "Ko o",
       "askPlaceholder": "Beere nipa ifẹhinti rẹ...",
+      "header": {
+        "greetings": { "morning": "Ẹ káàárọ̀, {{name}}.", "afternoon": "Ẹ káàsán, {{name}}.", "evening": "Ẹ kú alẹ́, {{name}}." },
+        "status": {
+          "urgent": "Dimegilio imurasilẹ rẹ jẹ́ <score>{{score}}/100</score>. Àlàfo ifẹhinti rẹ nílò ìtọ́jú kánkán.",
+          "progress": "Dimegilio imurasilẹ rẹ jẹ́ <score>{{score}}/100</score>. O ń tẹ̀síwájú — máa bá a lọ láti dín àlàfo náà kù.",
+          "onTrack": "Dimegilio imurasilẹ rẹ jẹ́ <score>{{score}}/100</score>. O wà lójú ọ̀nà tó tọ́. Máa ṣe bẹ́ẹ̀ nígbà gbogbo."
+        },
+        "weeklyAction": "Ìgbésẹ̀ pàtàkì jù lọ fún ọ ní ọ̀sẹ̀ yìí: {{action}}",
+        "completeAssessment": "Parí ìṣàyẹ̀wò rẹ láti ṣí ètò ìgbésẹ̀ tí a ṣe fún ọ."
+      },
       "errors": {
         "title": "Aṣiṣe Olukọ AI",
         "connection": "Aṣiṣe Asopọ",

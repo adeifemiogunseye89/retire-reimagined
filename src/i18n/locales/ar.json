@@ -96,6 +96,16 @@
       "thinking": "جاري التفكير...",
       "clear": "مسح",
       "askPlaceholder": "اسأل عن تقاعدك...",
+      "header": {
+        "greetings": { "morning": "صباح الخير، {{name}}.", "afternoon": "طاب يومك، {{name}}.", "evening": "مساء الخير، {{name}}." },
+        "status": {
+          "urgent": "درجة جاهزيتك هي <score>{{score}}/100</score>. فجوة تقاعدك تحتاج إلى اهتمام عاجل.",
+          "progress": "درجة جاهزيتك هي <score>{{score}}/100</score>. أنت تحرز تقدماً — واصل تقليص الفجوة.",
+          "onTrack": "درجة جاهزيتك هي <score>{{score}}/100</score>. أنت على المسار الصحيح. واصل الثبات.",
+        },
+        "weeklyAction": "أهم خطوة عليك اتخاذها هذا الأسبوع: {{action}}",
+        "completeAssessment": "أكمل التقييم للاطلاع على خطة العمل المخصصة لك."
+      },
       "errors": {
         "title": "خطأ في مدرب الذكاء الاصطناعي",
         "connection": "خطأ في الاتصال",

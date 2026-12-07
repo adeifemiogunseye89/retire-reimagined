@@ -97,6 +97,16 @@
       "thinking": "Thinking...",
       "clear": "Clear",
       "askPlaceholder": "Ask about your retirement...",
+      "header": {
+        "greetings": { "morning": "Good morning, {{name}}.", "afternoon": "Good afternoon, {{name}}.", "evening": "Good evening, {{name}}." },
+        "status": {
+          "urgent": "Your readiness score is <score>{{score}}/100</score>. Your retirement gap needs urgent attention.",
+          "progress": "Your readiness score is <score>{{score}}/100</score>. You are making progress — keep closing the gap.",
+          "onTrack": "Your readiness score is <score>{{score}}/100</score>. You are on track. Stay consistent."
+        },
+        "weeklyAction": "Your most important action this week: {{action}}",
+        "completeAssessment": "Complete your assessment to unlock your personalised action plan."
+      },
       "errors": {
         "title": "AI Coach Error",
         "connection": "Connection Error",

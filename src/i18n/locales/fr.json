@@ -96,6 +96,16 @@
       "thinking": "Réflexion...",
       "clear": "Effacer",
       "askPlaceholder": "Posez une question sur votre retraite...",
+      "header": {
+        "greetings": { "morning": "Bonjour, {{name}}.", "afternoon": "Bon après-midi, {{name}}.", "evening": "Bonsoir, {{name}}." },
+        "status": {
+          "urgent": "Votre score de préparation est de <score>{{score}}/100</score>. Votre écart de retraite nécessite une attention urgente.",
+          "progress": "Votre score de préparation est de <score>{{score}}/100</score>. Vous progressez — continuez à réduire l'écart.",
+          "onTrack": "Votre score de préparation est de <score>{{score}}/100</score>. Vous êtes sur la bonne voie. Restez régulier."
+        },
+        "weeklyAction": "Votre action la plus importante cette semaine : {{action}}",
+        "completeAssessment": "Terminez votre évaluation pour accéder à votre plan d'action personnalisé."
+      },
       "errors": {
         "title": "Erreur du coach IA",
         "connection": "Erreur de connexion",

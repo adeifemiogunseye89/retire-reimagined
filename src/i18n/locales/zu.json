@@ -96,6 +96,16 @@
       "thinking": "Ngicabanga...",
       "clear": "Sula",
       "askPlaceholder": "Buza ngokuphumula kwakho...",
+      "header": {
+        "greetings": { "morning": "Sawubona ekuseni, {{name}}.", "afternoon": "Sawubona ntambama, {{name}}.", "evening": "Sawubona kusihlwa, {{name}}." },
+        "status": {
+          "urgent": "Isikolo sakho sokulungela singu-<score>{{score}}/100</score>. Igebe lakho lomhlalaphansi lidinga ukunakwa ngokushesha.",
+          "progress": "Isikolo sakho sokulungela singu-<score>{{score}}/100</score>. Uyathuthuka — qhubeka uvale igebe.",
+          "onTrack": "Isikolo sakho sokulungela singu-<score>{{score}}/100</score>. Usendleleni efanele. Qhubeka njalo."
+        },
+        "weeklyAction": "Isinyathelo sakho esibaluleke kakhulu kuleli sonto: {{action}}",
+        "completeAssessment": "Qedela ukuhlola kwakho ukuze uvule uhlelo lwezenzo oluqondene nawe."
+      },
       "errors": {
         "title": "Iphutha Lomluleki we-AI",
         "connection": "Iphutha Lokuxhuma",
