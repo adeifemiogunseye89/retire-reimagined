@@ -21,4 +21,5 @@
 - [ ] Capture authentic, privacy-safe screenshots of the existing dashboard, assessment, results, insights, and recommendations.
 - [ ] Add the product showcase and working footer links; do not create dead links or fictional product screens.
 - [ ] Build the contact/complaints page only around a verified, monitored submission channel.
+- [ ] Add the supplied privacy draft verbatim with visible placeholders; obtain the remaining legal drafts before final publication.
 - [ ] Verify responsive rendering, accessibility, routes, media, consent behavior, and existing assessment/dashboard flows.
